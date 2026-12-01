@@ -24,9 +24,10 @@ When a player claims a third column, the game shows a winner banner and a confet
 
 ## Run and test locally
 
-You need Node.js 18 or later. No packages need to be installed.
+You need Node.js 18 or later. Install the dependencies before starting the game:
 
 ```sh
+npm ci
 npm start
 ```
 
@@ -37,7 +38,7 @@ npm test
 npm run build
 ```
 
-The test command runs the game-rule tests. The build command copies the static app files and sounds into `dist/`. No compile step is required: the source files also work as a static site.
+The test command runs the game-rule tests. The build command copies the app files, sounds, and the `canvas-confetti` library into `dist/`.
 
 ## Deploy
 

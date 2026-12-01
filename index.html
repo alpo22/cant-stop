@@ -8,6 +8,7 @@
   <title>Can't Stop - A game of nerve</title>
   <link rel="stylesheet" href="style.css">
   <script src="game.js" defer></script>
+  <script src="vendor/confetti.browser.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -78,10 +79,11 @@
   </div>
 
   <dialog id="winner-dialog" class="winner-dialog" aria-labelledby="winner-title">
-    <div id="confetti" class="confetti" aria-hidden="true"></div>
+    <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
     <div class="winner-content">
       <p class="winner-kicker">THREE COLUMNS CLAIMED!</p>
       <h2 id="winner-title"></h2>
+      <p id="confetti-message" role="status" hidden></p>
       <button id="winner-continue" class="button button-dark" type="button">SEE THE BOARD <span aria-hidden="true">↗</span></button>
     </div>
   </dialog>

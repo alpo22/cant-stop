@@ -23,6 +23,7 @@
   const samplesLoading = {};
   let soundEnabled = true;
   let audioUnavailable = false;
+  let winnerConfetti = null;
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -310,16 +311,19 @@
     $("winner-banner").textContent = message;
     $("winner-banner").hidden = false;
     $("winner-title").textContent = message;
-    const confetti = $("confetti");
-    confetti.replaceChildren();
-    for (let index = 0; index < 36; index++) {
-      const piece = element("span", "confetti-piece");
-      piece.style.setProperty("--x", `${(index * 47 % 96) + 2}%`);
-      piece.style.setProperty("--delay", `${(index % 9) * 0.1}s`);
-      piece.style.setProperty("--drift", `${(index % 5 - 2) * 20}px`);
-      confetti.append(piece);
-    }
     $("winner-dialog").showModal();
+    $("confetti-message").hidden = true;
+    try {
+      if (typeof window.confetti !== "function") throw new Error("Confetti library is not available.");
+      winnerConfetti = window.confetti.create($("confetti"), { resize: true, disableForReducedMotion: true });
+      const options = { particleCount: 90, spread: 75, startVelocity: 48, colors: ["#c62551", "#3156bb", "#00795d", "#e8a320"] };
+      winnerConfetti({ ...options, angle: 60, origin: { x: 0.1, y: 0.7 } });
+      winnerConfetti({ ...options, angle: 120, origin: { x: 0.9, y: 0.7 } });
+    } catch (error) {
+      console.error("Could not start the confetti celebration:", error);
+      $("confetti-message").textContent = "The confetti could not be displayed.";
+      $("confetti-message").hidden = false;
+    }
   }
 
   function prepareAudio() {
@@ -502,7 +506,7 @@
     $("new-game").hidden = true;
     $("winner-banner").hidden = true;
     $("winner-banner").textContent = "";
-    $("confetti").replaceChildren();
+    if (winnerConfetti) winnerConfetti.reset();
     $("setup").hidden = false;
     $("history-section").hidden = false;
     $("setup-error").textContent = "";
@@ -643,6 +647,9 @@
   });
   $("bust-continue").addEventListener("click", () => $("bust-dialog").close());
   $("winner-continue").addEventListener("click", () => $("winner-dialog").close());
+  $("winner-dialog").addEventListener("close", () => {
+    if (winnerConfetti) winnerConfetti.reset();
+  });
   $("bust-dialog").addEventListener("close", () => {
     bustPending = false;
     if (game) scheduleComputer();

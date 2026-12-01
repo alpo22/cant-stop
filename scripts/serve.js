@@ -11,6 +11,7 @@ const files = {
   "/style.css": ["style.css", "text/css; charset=utf-8"],
   "/game.js": ["game.js", "text/javascript; charset=utf-8"],
   "/app.js": ["app.js", "text/javascript; charset=utf-8"],
+  "/vendor/confetti.browser.js": ["node_modules/canvas-confetti/dist/confetti.browser.js", "text/javascript; charset=utf-8"],
   "/sounds/dice-rolling.mp3": ["sounds/dice-rolling.mp3", "audio/mpeg"],
   "/sounds/yay.mp3": ["sounds/yay.mp3", "audio/mpeg"],
   "/sounds/yay-victory.mp3": ["sounds/yay-victory.mp3", "audio/mpeg"],
