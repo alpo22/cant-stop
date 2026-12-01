@@ -181,7 +181,8 @@
         void piece.offsetWidth;
         piece.classList.remove("entering");
       }
-      piece.className = `piece ${info.runner ? "runner" : info.player.toLowerCase()}${info.win ? " win" : ""}`;
+      const faded = !info.runner && info.player === current && (info.column + 2) in game.runners;
+      piece.className = `piece ${info.player.toLowerCase()}${info.runner ? " runner" : ""}${faded ? " faded" : ""}${info.win ? " win" : ""}`;
       piece.textContent = info.player;
       const count = stacks.get(`${info.column}:${info.position}`);
       piece.style.setProperty("--dx", `${(info.stackIndex - (count - 1) / 2) * 10}px`);
