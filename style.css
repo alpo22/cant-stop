@@ -16,11 +16,10 @@ button:disabled { cursor: not-allowed; opacity: .48; }
 button:focus-visible, input:focus-visible { outline: 3px solid #9a2285; outline-offset: 3px; }
 .page { max-width: 1540px; margin: auto; padding: 0 6%; }
 .masthead { height: 88px; display: flex; align-items: center; gap: 30px; border-bottom: 2px solid #efcf83; }
-.wordmark { color: var(--ink); text-decoration: none; font-size: 19px; font-weight: 800; letter-spacing: -.8px; white-space: nowrap; }
+.wordmark { color: var(--ink); text-decoration: none; font-size: 19px; font-weight: 800; letter-spacing: -.8px; white-space: nowrap; margin-right: auto; }
 .mark { display: inline-grid; place-items: center; background: var(--ink); color: #fff; width: 29px; height: 29px; border-radius: 50%; margin-right: 5px; font-family: Georgia, serif; }
 .wordmark-dot, .accent { color: var(--orange); }
-.masthead-note, .section-label, .eyebrow, .card-top, .card-footnote, .setup-footer, footer, .pairings-label, .latest-winner { font-size: 10px; letter-spacing: 1.4px; font-weight: 800; }
-.masthead-note { color: #526183; margin-right: auto; }
+.section-label, .eyebrow, .card-top, .card-footnote, .setup-footer, footer, .pairings-label, .latest-winner { font-size: 10px; letter-spacing: 1.4px; font-weight: 800; }
 .text-button { border: 0; background: none; color: var(--ink); font-size: 10px; letter-spacing: 1px; font-weight: 800; padding: 15px 0; white-space: nowrap; }
 .text-button span { color: var(--orange); font-size: 17px; margin-left: 9px; }
 .text-button .fullscreen-label { color: inherit; font-size: inherit; margin: 0; }
@@ -82,7 +81,7 @@ h1 em, h2 em { color: var(--orange); font-weight: 400; }
 .storage-message { color: #a1432e; font-size: 13px; margin-bottom: 15px; }
 footer { border-top: 2px solid #efcf83; padding: 25px 0; display: flex; justify-content: space-between; color: #5d6783; }
 footer b { color: var(--orange); }
-.game { padding: 55px 0 70px; }
+.game { padding: 12px 0 32px; }
 .game-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; }
 .game-heading h1 { font-size: clamp(50px, 6vw, 76px); margin: 16px 0; }
 .scoreboard { display: grid; gap: 8px; margin: 18px 0; }
@@ -93,8 +92,8 @@ footer b { color: var(--orange); }
 .score-info small { color: #526187; font-size: 9px; font-weight: 800; letter-spacing: .8px; }
 .score-count { font-weight: 800; font-size: 12px; white-space: nowrap; }
 .game-layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 18px; align-items: start; }
-.board-card { padding: 24px; background: #fff9e2; }
-.board-scroll { overflow-x: auto; padding: 20px 4px 14px; margin-top: 8px; }
+.board-card { padding: 0; background: #fff9e2; }
+.board-scroll { overflow-x: auto; border-radius: 12px; }
 .board { --step: 30px; position: relative; isolation: isolate; min-width: 600px; padding: 18px 26px 30px; overflow: hidden; border-radius: 18px; background: linear-gradient(#4eb9f0, #a8e1fa 60%, #e4f6ff); box-shadow: 0 0 0 4px #fff, 0 8px 0 4px #2b78a8; }
 .scene { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .scene-mountain { position: absolute; left: 4%; right: 4%; top: 3%; bottom: 0; background: linear-gradient(100deg, transparent 51%, rgba(93, 128, 172, .3) 51%), linear-gradient(#fff, #e6f3ff 45%, #b4d2ec); clip-path: polygon(50% 0, 60% 18%, 66% 26%, 76% 48%, 86% 66%, 100% 100%, 0 100%, 14% 66%, 24% 48%, 34% 26%, 40% 18%); }
@@ -130,10 +129,10 @@ footer b { color: var(--orange); }
 .turn-player { display: flex; align-items: center; gap: 10px; margin-top: 25px; font-size: 17px; overflow-wrap: anywhere; }
 .status { color: #435577; font-size: 13px; line-height: 1.6; min-height: 63px; margin: 16px 0; }
 .dice { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 15px 0 22px; }
-.die { display: grid; place-items: center; min-width: 0; height: 56px; padding: 4px 6px 8px 2px; color: #284ba8; font-family: sans-serif; font-size: 37px; line-height: 1; perspective: 300px; }
-.die-face { display: grid; place-items: center; width: 100%; max-width: 44px; height: 42px; border: 2px solid #fff; border-radius: 9px; background: linear-gradient(145deg, #fff, #d9e8ff); box-shadow: 3px 4px 0 #829fd0, 5px 7px 5px #244b7c55, inset 0 1px 3px #fff; transform: rotate(-5deg) rotateY(-12deg); }
+.die { display: grid; place-items: center; min-width: 0; height: 56px; padding: 4px 6px 8px 2px; perspective: 300px; }
+.die-face { display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); place-items: center; width: 100%; max-width: 44px; height: 42px; padding: 6px; border: 2px solid #fff; border-radius: 9px; background: linear-gradient(145deg, #fff, #d9e8ff); box-shadow: 3px 4px 0 #829fd0, 5px 7px 5px #244b7c55, inset 0 1px 3px #fff; transform: rotate(-5deg) rotateY(-12deg); }
+.die-pip { width: 6px; height: 6px; border-radius: 50%; background: #284ba8; }
 .die:nth-child(even) .die-face { transform: rotate(5deg) rotateY(12deg); }
-.die.empty { color: #6075a0; font-size: 30px; }
 .die.rolling .die-face { animation: dice-bounce .45s ease-out; }
 @keyframes dice-bounce {
   0% { transform: translateY(-18px) rotate(-35deg) scale(.8); }
@@ -153,9 +152,6 @@ footer b { color: var(--orange); }
 .pairing:hover:not(:disabled) { border-color: #3156bb; background: #dceaff; }
 .pair-arrow { color: var(--orange); font-size: 17px; }
 .actions { display: grid; gap: 8px; }
-.turn-tip { margin-top: 28px; border-top: 1px solid #d6e5fa; padding-top: 20px; }
-.turn-tip span { color: #526187; font-size: 9px; letter-spacing: 1px; font-weight: 800; }
-.turn-tip p { color: #52617b; font-size: 12px; line-height: 1.6; margin-top: 8px; }
 dialog { max-width: 520px; max-height: 90vh; border: 0; border-radius: 5px; background: #fffef9; color: var(--ink); padding: 30px; }
 dialog::backdrop { background: #15241dc9; }
 #fullscreen-message { margin: 14px 0 24px; color: #435577; line-height: 1.6; }
@@ -185,15 +181,13 @@ dialog::backdrop { background: #15241dc9; }
 @media (min-width: 701px) and (max-width: 1000px) and (orientation: portrait) {
   .game { padding: 12px 0 28px; }
   .game-layout { gap: 10px; }
-  .board-card, .turn-card { padding: 10px; }
-  .board-scroll { margin-top: 0; padding: 4px 4px 14px; }
+  .turn-card { padding: 10px; }
   .turn-card { gap: 16px; }
   .turn-player { margin-top: 8px; }
   .status { min-height: 0; margin: 8px 0; }
   .scoreboard { gap: 4px; margin: 8px 0; }
   .score-item { padding: 4px 8px; }
   .score-item .avatar { width: 32px; height: 32px; }
-  .turn-tip { margin-top: 8px; padding-top: 8px; }
   .dice { margin: 0 0 10px; }
   .pairings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pairings-label { grid-column: 1 / -1; }
@@ -204,10 +198,9 @@ dialog::backdrop { background: #15241dc9; }
 }
 @media (min-width: 701px) and (max-width: 1300px) and (orientation: landscape) {
   .page { padding-inline: 16px; }
-  .game { padding: 16px 0 32px; }
+  .game { padding: 12px 0 32px; }
   .game-layout { gap: 12px; }
-  .board-card, .turn-card { padding: 14px; }
-  .board-scroll { margin-top: 0; padding: 4px 4px 14px; }
+  .turn-card { padding: 14px; }
 }
 @media (min-width: 1001px) and (max-width: 1300px) and (orientation: landscape) {
   .game-layout { grid-template-columns: minmax(0, 1fr) 260px; }
@@ -217,13 +210,8 @@ dialog::backdrop { background: #15241dc9; }
   .mark { width: 24px; height: 24px; }
   .masthead .text-button { font-size: 8px; }
 }
-@media (max-width: 900px) {
-  .masthead-note { display: none; }
-  .wordmark { margin-right: auto; }
-}
 @media (max-width: 650px) {
   .masthead { height: 70px; gap: 6px; }
-  .masthead-note { display: none; }
   .masthead .sound-toggle { padding-inline: 0; }
   .masthead .text-button { font-size: 9px; letter-spacing: .3px; }
   .masthead .text-button span { margin-left: 3px; }
@@ -237,8 +225,12 @@ dialog::backdrop { background: #15241dc9; }
   .history-section { grid-template-columns: 1fr; gap: 25px; }
   .game-heading { align-items: start; }
   .game-heading h1 { font-size: 50px; }
-  .board-card { padding: 16px; }
   .turn-card { display: block; }
   .status { min-height: 0; }
   footer { font-size: 8px; gap: 10px; }
+}
+@media (max-width: 380px) {
+  .masthead { gap: 3px; }
+  .wordmark { font-size: 12px; }
+  .masthead .text-button { font-size: 8px; letter-spacing: 0; }
 }

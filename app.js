@@ -7,7 +7,10 @@
   const colorsKey = "cant-stop-player-colors-v1";
   const defaultColors = { H: "#c62551", J: "#00795d", K: "#985300", C: "#395bc8" };
   const colors = { ...defaultColors };
-  const symbols = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+  const dicePips = [
+    [4], [0, 8], [0, 4, 8], [0, 2, 6, 8],
+    [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]
+  ];
   let game = null;
   let computerTimer = null;
   let history = [];
@@ -202,9 +205,17 @@
     for (let index = 0; index < 4; index++) {
       const value = game.dice && game.dice[index];
       const die = element("span", `die${value ? "" : " empty"}${justRolled ? " rolling" : ""}`);
-      const face = element("span", "die-face", value ? symbols[value - 1] : "·");
+      const face = element("span", "die-face");
       face.setAttribute("aria-hidden", "true");
+      if (value) {
+        for (const position of dicePips[value - 1]) {
+          const pip = element("span", "die-pip");
+          pip.style.gridArea = `${Math.floor(position / 3) + 1} / ${(position % 3) + 1}`;
+          face.append(pip);
+        }
+      }
       die.append(face);
+      die.setAttribute("role", "img");
       die.setAttribute("aria-label", value ? `Die ${index + 1}: ${value}` : `Die ${index + 1}: not rolled`);
       container.append(die);
     }
@@ -554,8 +565,11 @@
   $("new-game").addEventListener("click", () => {
     if (game.phase === "over" || window.confirm("Start a new game? The current game will be lost.")) showSetup();
   });
+  function fullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement;
+  }
   function updateFullscreenButton() {
-    const active = Boolean(document.fullscreenElement);
+    const active = Boolean(fullscreenElement());
     $("fullscreen-toggle").setAttribute("aria-label", active ? "Exit full screen" : "Enter full screen");
     $("fullscreen-toggle").querySelector(".fullscreen-label").textContent = active ? "EXIT FULL SCREEN" : "FULL SCREEN";
   }
@@ -564,19 +578,25 @@
     $("fullscreen-dialog").showModal();
   }
   $("fullscreen-toggle").addEventListener("click", async () => {
-    if (!document.fullscreenEnabled || !document.documentElement.requestFullscreen) {
+    const root = document.documentElement;
+    const standard = document.fullscreenEnabled && root.requestFullscreen && document.exitFullscreen;
+    const webkit = document.webkitFullscreenEnabled && root.webkitRequestFullscreen && document.webkitExitFullscreen;
+    if (!standard && !webkit) {
       showFullscreenHelp("Full screen is not available in this browser. On an iPad, use Share, then Add to Home Screen. Open the game from your Home Screen for more space.");
       return;
     }
     try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else await document.documentElement.requestFullscreen();
+      if (document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen();
+      else if (document.webkitFullscreenElement && document.webkitExitFullscreen) await document.webkitExitFullscreen();
+      else if (standard) await root.requestFullscreen();
+      else await root.webkitRequestFullscreen();
     } catch (error) {
       console.error("Could not change full screen mode:", error);
       showFullscreenHelp("Could not change full screen mode. Try again, or on an iPad use Share, then Add to Home Screen.");
     }
   });
   document.addEventListener("fullscreenchange", updateFullscreenButton);
+  document.addEventListener("webkitfullscreenchange", updateFullscreenButton);
   $("close-fullscreen").addEventListener("click", () => $("fullscreen-dialog").close());
   $("rules-button").addEventListener("click", () => $("rules-dialog").showModal());
   $("sound-toggle").addEventListener("click", () => {
