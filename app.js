@@ -144,6 +144,7 @@
   function renderBoard() {
     if (board.game !== game) buildBoard();
     const current = game.players[game.current];
+    const hasRunners = Object.keys(game.runners).length > 0;
     const wanted = new Map();
     game.players.forEach((player) => game.progress[player].forEach((position, column) => {
       const owner = game.claimed[column];
@@ -182,8 +183,9 @@
         void piece.offsetWidth;
         piece.classList.remove("entering");
       }
-      const faded = !info.runner && info.player === current && (info.column + 2) in game.runners;
-      piece.className = `piece ${info.player.toLowerCase()}${info.runner ? " runner" : ""}${faded ? " faded" : ""}${info.win ? " win" : ""}`;
+      const activeColumn = (info.column + 2) in game.runners;
+      const faded = !info.runner && hasRunners && (!activeColumn || info.player === current);
+      piece.className = `piece ${info.runner ? "runner" : info.player.toLowerCase()}${faded ? " faded" : ""}${info.win ? " win" : ""}`;
       piece.textContent = info.player;
       const count = stacks.get(`${info.column}:${info.position}`);
       piece.style.setProperty("--dx", `${(info.stackIndex - (count - 1) / 2) * 10}px`);
