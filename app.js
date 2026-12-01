@@ -181,7 +181,7 @@
         void piece.offsetWidth;
         piece.classList.remove("entering");
       }
-      piece.className = `piece ${info.player.toLowerCase()}${info.runner ? " runner" : ""}${info.win ? " win" : ""}`;
+      piece.className = `piece ${info.runner ? "runner" : info.player.toLowerCase()}${info.win ? " win" : ""}`;
       piece.textContent = info.player;
       const count = stacks.get(`${info.column}:${info.position}`);
       piece.style.setProperty("--dx", `${(info.stackIndex - (count - 1) / 2) * 10}px`);
@@ -471,6 +471,7 @@
     $("game").hidden = true;
     $("new-game").hidden = true;
     $("setup").hidden = false;
+    $("history-section").hidden = false;
     $("setup-error").textContent = "";
     $("setup").scrollIntoView({ behavior: "smooth" });
   }
@@ -556,6 +557,7 @@
     prepareAudio();
     $("setup-error").textContent = "";
     $("setup").hidden = true;
+    $("history-section").hidden = true;
     $("game").hidden = false;
     $("new-game").hidden = false;
     render();
