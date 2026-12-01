@@ -1,5 +1,7 @@
 # Can't Stop
 
+[Play Can't Stop](https://alpo22.github.io/cant-stop/)
+
 A pass-and-play dice game for two to four players, including an optional computer player. The game runs in the browser. It does not need a server or a database after deployment.
 
 The board and dice use CSS 3D-style effects. The app does not need Three.js or a WebGL-capable device.
@@ -7,6 +9,8 @@ The board and dice use CSS 3D-style effects. The app does not need Three.js or a
 ## Play
 
 Select at least two players. Edit the human player names, then select **Let's play**. The first selected player starts. Pass the device to the next player when a turn ends.
+
+Select **Full screen** to use more of the screen when the browser supports it. On an iPad where full screen is not available, use Safari's **Share → Add to Home Screen**, then open the game from the Home Screen.
 
 Dice rolls (the recording in `sounds/dice-rolling.mp3`, with a built-in fallback), busts (`sounds/smash.mp3`), and column wins (`sounds/yay.mp3`, with a built-in fallback) make sounds. Use the **Sound on/off** button at the top to control them. Check the device's volume and silent mode if you cannot hear them.
 

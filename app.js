@@ -554,6 +554,30 @@
   $("new-game").addEventListener("click", () => {
     if (game.phase === "over" || window.confirm("Start a new game? The current game will be lost.")) showSetup();
   });
+  function updateFullscreenButton() {
+    const active = Boolean(document.fullscreenElement);
+    $("fullscreen-toggle").setAttribute("aria-label", active ? "Exit full screen" : "Enter full screen");
+    $("fullscreen-toggle").querySelector(".fullscreen-label").textContent = active ? "EXIT FULL SCREEN" : "FULL SCREEN";
+  }
+  function showFullscreenHelp(message) {
+    $("fullscreen-message").textContent = message;
+    $("fullscreen-dialog").showModal();
+  }
+  $("fullscreen-toggle").addEventListener("click", async () => {
+    if (!document.fullscreenEnabled || !document.documentElement.requestFullscreen) {
+      showFullscreenHelp("Full screen is not available in this browser. On an iPad, use Share, then Add to Home Screen. Open the game from your Home Screen for more space.");
+      return;
+    }
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch (error) {
+      console.error("Could not change full screen mode:", error);
+      showFullscreenHelp("Could not change full screen mode. Try again, or on an iPad use Share, then Add to Home Screen.");
+    }
+  });
+  document.addEventListener("fullscreenchange", updateFullscreenButton);
+  $("close-fullscreen").addEventListener("click", () => $("fullscreen-dialog").close());
   $("rules-button").addEventListener("click", () => $("rules-dialog").showModal());
   $("sound-toggle").addEventListener("click", () => {
     soundEnabled = !soundEnabled;
