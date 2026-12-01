@@ -33,8 +33,10 @@ npm test
 npm run build
 ```
 
-The test command runs the game-rule tests. The build command copies the four static app files into `dist/`. No compile step is required: the source files also work as a static site.
+The test command runs the game-rule tests. The build command copies the static app files and sounds into `dist/`. No compile step is required: the source files also work as a static site.
 
 ## Deploy
 
-Upload the contents of `dist/` to a static host, or configure GitHub Pages to serve the four app files from the repository root. The app uses relative paths and needs no back end. Browser storage may not work in some private-browsing or restricted-storage settings; the app reports storage errors and still allows play.
+Each push to `main` runs the GitHub Actions workflow, which builds `dist/` and deploys it to [GitHub Pages](https://alpo22.github.io/cant-stop/). Check the repository's **Actions** tab for deployment status.
+
+You can also upload the contents of `dist/` to another static host. The app uses relative paths and needs no back end. Browser storage may not work in some private-browsing or restricted-storage settings; the app reports storage errors and still allows play.
