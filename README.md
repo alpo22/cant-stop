@@ -12,7 +12,7 @@ Select at least two players. Edit the human player names, then select **Let's pl
 
 Select **Full screen** to use more of the screen when the browser supports it. On an iPad where full screen is not available, use Safari's **Share → Add to Home Screen**, then open the game from the Home Screen.
 
-Dice rolls (the recording in `sounds/dice-rolling.mp3`, with a built-in fallback), busts (`sounds/smash.mp3`), and column wins (`sounds/yay.mp3`, with a built-in fallback) make sounds. Use the **Sound on/off** button at the top to control them. Check the device's volume and silent mode if you cannot hear them.
+Dice rolls (`sounds/dice-rolling.mp3`), busts (`sounds/smash.mp3`), column wins (`sounds/yay.mp3`), and game wins (`sounds/yay-victory.mp3`) make sounds. If a recording cannot load, a fallback sound plays instead. Use the **Sound on/off** button at the top to control them. Check the device's volume and silent mode if you cannot hear them.
 
 Names and winner history are saved in the browser on that device when a game starts or ends. They are not shared between devices or browsers. Clearing browser data can remove them. A shared URL opens a separate pass-and-play game on each device; it does not connect players online.
 

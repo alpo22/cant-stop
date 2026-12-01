@@ -298,7 +298,8 @@
   function stopTurn() {
     const claimedBefore = game.claimed.filter(Boolean).length;
     CantStop.bank(game);
-    if (game.claimed.filter(Boolean).length > claimedBefore) playWinSound();
+    if (game.winner) playVictorySound();
+    else if (game.claimed.filter(Boolean).length > claimedBefore) playWinSound();
     if (game.winner) saveWinner(game.winner);
     render();
     if (game.winner) showWinner(game.winner);
@@ -332,6 +333,7 @@
       }
       loadSample("dice-rolling", "dice");
       loadSample("yay", "win");
+      loadSample("yay-victory", "victory");
       loadSample("smash", "bust");
     } catch (error) {
       reportAudioError(error);
@@ -348,7 +350,7 @@
       })
       .then((data) => audioContext.decodeAudioData(data))
       .then((buffer) => { samples[key] = buffer; })
-      .catch((error) => console.warn(`Using the built-in ${key} sound instead:`, error))
+      .catch((error) => console.warn(`Using the fallback ${key} sound instead:`, error))
       .finally(() => { samplesLoading[key] = false; });
   }
 
@@ -359,6 +361,15 @@
     source.connect(audioContext.destination);
     source.start(audioContext.currentTime + delay);
     return true;
+  }
+
+  function playVictorySound() {
+    if (!soundEnabled || audioUnavailable || !audioContext || audioContext.state !== "running") return;
+    try {
+      if (!playSample("victory")) playWinSound();
+    } catch (error) {
+      reportAudioError(error);
+    }
   }
 
   function reportAudioError(error) {

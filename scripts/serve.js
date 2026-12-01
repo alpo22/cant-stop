@@ -13,6 +13,7 @@ const files = {
   "/app.js": ["app.js", "text/javascript; charset=utf-8"],
   "/sounds/dice-rolling.mp3": ["sounds/dice-rolling.mp3", "audio/mpeg"],
   "/sounds/yay.mp3": ["sounds/yay.mp3", "audio/mpeg"],
+  "/sounds/yay-victory.mp3": ["sounds/yay-victory.mp3", "audio/mpeg"],
   "/sounds/smash.mp3": ["sounds/smash.mp3", "audio/mpeg"],
 };
 const port = Number(process.env.PORT || 8000);
