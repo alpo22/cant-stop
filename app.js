@@ -300,6 +300,24 @@
     if (game.claimed.filter(Boolean).length > claimedBefore) playWinSound();
     if (game.winner) saveWinner(game.winner);
     render();
+    if (game.winner) showWinner(game.winner);
+  }
+
+  function showWinner(winner) {
+    const message = `${names[winner]} wins!`;
+    $("winner-banner").textContent = message;
+    $("winner-banner").hidden = false;
+    $("winner-title").textContent = message;
+    const confetti = $("confetti");
+    confetti.replaceChildren();
+    for (let index = 0; index < 36; index++) {
+      const piece = element("span", "confetti-piece");
+      piece.style.setProperty("--x", `${(index * 47 % 96) + 2}%`);
+      piece.style.setProperty("--delay", `${(index % 9) * 0.1}s`);
+      piece.style.setProperty("--drift", `${(index % 5 - 2) * 20}px`);
+      confetti.append(piece);
+    }
+    $("winner-dialog").showModal();
   }
 
   function prepareAudio() {
@@ -470,6 +488,9 @@
     lastRenderedDice = null;
     $("game").hidden = true;
     $("new-game").hidden = true;
+    $("winner-banner").hidden = true;
+    $("winner-banner").textContent = "";
+    $("confetti").replaceChildren();
     $("setup").hidden = false;
     $("history-section").hidden = false;
     $("setup-error").textContent = "";
@@ -609,6 +630,7 @@
     if (soundEnabled) prepareAudio();
   });
   $("bust-continue").addEventListener("click", () => $("bust-dialog").close());
+  $("winner-continue").addEventListener("click", () => $("winner-dialog").close());
   $("bust-dialog").addEventListener("close", () => {
     bustPending = false;
     if (game) scheduleComputer();

@@ -20,6 +20,8 @@ Roll four dice and choose one of the displayed pairings. Each sum advances a run
 
 Black circles show the current turn's runners. Coloured circles show saved progress.
 
+When a player claims a third column, the game shows a winner banner and a confetti celebration.
+
 ## Run and test locally
 
 You need Node.js 18 or later. No packages need to be installed.

@@ -46,6 +46,7 @@
       </section>
 
       <section id="game" class="game" hidden>
+        <div id="winner-banner" class="winner-banner" role="status" hidden></div>
         <div class="game-layout">
           <section class="board-card" aria-label="Game board">
             <div class="board-scroll"><div id="board" class="board"></div></div>
@@ -75,6 +76,15 @@
     </main>
     <footer><span>CAN'T STOP <b>●</b> A GAME OF NERVE</span><span>ROLL WITH IT.</span></footer>
   </div>
+
+  <dialog id="winner-dialog" class="winner-dialog" aria-labelledby="winner-title">
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
+    <div class="winner-content">
+      <p class="winner-kicker">THREE COLUMNS CLAIMED!</p>
+      <h2 id="winner-title"></h2>
+      <button id="winner-continue" class="button button-dark" type="button">SEE THE BOARD <span aria-hidden="true">↗</span></button>
+    </div>
+  </dialog>
 
   <dialog id="bust-dialog" class="bust-dialog" aria-labelledby="bust-title" aria-describedby="bust-message">
     <div class="bust-icon" aria-hidden="true">!</div>

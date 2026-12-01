@@ -82,6 +82,7 @@ h1 em, h2 em { color: var(--orange); font-weight: 400; }
 footer { border-top: 2px solid #efcf83; padding: 25px 0; display: flex; justify-content: space-between; color: #5d6783; }
 footer b { color: var(--orange); }
 .game { padding: 12px 0 32px; }
+.winner-banner { margin-bottom: 12px; padding: 12px 20px; border: 3px solid #e8a320; border-radius: 12px; background: #ffe36a; color: #172a59; font-size: clamp(24px, 4vw, 36px); font-weight: 900; text-align: center; overflow-wrap: anywhere; }
 .game-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; }
 .game-heading h1 { font-size: clamp(50px, 6vw, 76px); margin: 16px 0; }
 .scoreboard { display: grid; gap: 8px; margin: 18px 0; }
@@ -154,6 +155,23 @@ footer b { color: var(--orange); }
 .actions { display: grid; gap: 8px; }
 dialog { max-width: 520px; max-height: 90vh; border: 0; border-radius: 5px; background: #fffef9; color: var(--ink); padding: 30px; }
 dialog::backdrop { background: #15241dc9; }
+.winner-dialog { position: fixed; width: min(460px, calc(100% - 32px)); padding: 36px 28px; overflow: hidden; border: 5px solid #e8a320; border-radius: 22px; background: #fff3cc; text-align: center; box-shadow: 0 12px 0 #ac6d16, 0 20px 35px #31000c66; }
+.winner-content { position: relative; z-index: 1; }
+.winner-kicker { color: #3156bb; font-size: 13px; font-weight: 900; letter-spacing: 1px; }
+.winner-dialog h2 { margin: 20px 0 28px; color: #b71836; font-family: system-ui, -apple-system, sans-serif; font-size: clamp(34px, 8vw, 56px); font-weight: 900; line-height: 1.1; overflow-wrap: anywhere; }
+.confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.confetti-piece { position: absolute; left: var(--x); top: -20px; width: 10px; height: 16px; background: #c62551; animation: confetti-fall 3s ease-in var(--delay) both; }
+.confetti-piece:nth-child(4n + 2) { background: #3156bb; border-radius: 50%; }
+.confetti-piece:nth-child(4n + 3) { background: #00795d; }
+.confetti-piece:nth-child(4n) { background: #e8a320; border-radius: 50%; }
+@keyframes confetti-fall {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--drift), 460px) rotate(540deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti-piece { animation: none; display: none; }
+}
 #fullscreen-message { margin: 14px 0 24px; color: #435577; line-height: 1.6; }
 .bust-dialog { width: min(440px, calc(100% - 32px)); padding: 32px; border: 5px solid #ff8191; border-radius: 22px; background: #fff3ef; text-align: center; box-shadow: 0 12px 0 #9c1933, 0 20px 35px #31000c66; }
 .bust-icon { display: grid; place-items: center; width: 66px; height: 66px; margin: 0 auto; border-radius: 50%; background: #c62542; color: white; font-size: 46px; font-weight: 900; box-shadow: 0 5px 0 #8e1730; }
