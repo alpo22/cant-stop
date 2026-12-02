@@ -50,4 +50,6 @@ The test command runs the game-rule tests. The build command copies the app file
 
 Each push to `main` runs the GitHub Actions workflow, which builds `dist/` and deploys it to [GitHub Pages](https://alpo22.github.io/cant-stop/). Check the repository's **Actions** tab for deployment status.
 
+Each workflow attempt uses its own Pages artifact name so that a retry does not conflict with artifacts from earlier attempts.
+
 You can also upload the contents of `dist/` to another static host. The app uses relative paths and needs no back end. Browser storage may not work in some private-browsing or restricted-storage settings; the app reports storage errors and still allows play.
