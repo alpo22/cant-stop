@@ -109,7 +109,8 @@
       const item = element("div", `score-item${active ? " active" : ""}`);
       const avatar = element("span", `avatar ${player.toLowerCase()}`, player);
       const info = element("div", "score-info");
-      info.append(element("strong", "", names[player]), element("small", "", active ? "PLAYING NOW" : "PLAYER"));
+      info.append(element("strong", "", names[player]));
+      if (active) item.setAttribute("aria-label", `${names[player]}, current player`);
       if (active) {
         const remaining = 3 - Object.keys(game.runners).length;
         const tokens = element("span", "tokens-remaining");

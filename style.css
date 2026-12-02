@@ -90,7 +90,6 @@ footer b { color: var(--orange); }
 .score-item.active { background: #fffefa; border-color: #3156bb; }
 .score-info { flex: 1; min-width: 0; }
 .score-info strong { display: block; font-size: 12px; overflow-wrap: anywhere; }
-.score-info small { color: #526187; font-size: 9px; font-weight: 800; letter-spacing: .8px; }
 .tokens-remaining { display: flex; gap: 4px; min-height: 12px; margin-top: 3px; }
 .remaining-token { width: 12px; height: 12px; border: 1px solid #fff; border-radius: 50%; background: #000; box-shadow: 0 0 0 1px #172a59; }
 .score-count { font-weight: 800; font-size: 12px; white-space: nowrap; }
