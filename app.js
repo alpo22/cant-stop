@@ -231,9 +231,6 @@
 
   function renderTurn() {
     const player = game.players[game.current];
-    $("turn-number").textContent = game.phase === "over" ? "GAME OVER" : "UP NEXT";
-    $("turn-player").replaceChildren(element("span", `avatar ${player.toLowerCase()}`, player), element("strong", "", game.phase === "over" ? `${names[player]} wins!` : `${names[player]}'s turn`));
-    $("status").textContent = game.message.replace(/\b[HJKC]\b/g, (id) => names[id]);
     renderDice();
     const pairings = $("pairings");
     const actions = $("actions");
