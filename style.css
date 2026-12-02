@@ -218,7 +218,10 @@ dialog::backdrop { background: #15241dc9; }
   .game-active .game { padding: 8px 0; }
   .game-active .game-layout { grid-template-columns: minmax(0, 1fr) 260px; gap: 12px; }
   .game-active .board-scroll { overflow: hidden; }
-  .game-active .board { --step: clamp(20px, calc(7.69vh - 14.23px), 30px); min-width: 0; padding-inline: 12px; }
+  .game-active .board { --step: clamp(20px, calc(7.6923vh - 12.8px), 48px); --point-size: min(30px, calc(var(--step) - 3px), calc(9.09vw - 35.2px)); --piece-size: min(39px, var(--step), calc(9.09vw - 31.2px)); min-width: 0; padding-inline: 12px; }
+  .game-active .game-over .board { --step: clamp(20px, calc(7.6923vh - 18.4px), 48px); }
+  .game-active .cell::before { width: var(--point-size); height: var(--point-size); transform: scale(.8); }
+  .game-active .piece, .game-active .piece.win { width: var(--piece-size); height: var(--piece-size); margin-left: 0; bottom: calc((var(--pos, 0) - 1) * var(--step) + var(--step) * .5 - var(--piece-size) * .5); transform: translateX(calc(var(--dx, 0px) - 50%)); font-size: 14px; }
   .game-active .turn-card { display: block; padding: 10px; }
   .game-active .scoreboard { gap: 3px; margin: 6px 0; }
   .game-active .score-item { padding: 3px 7px; }

@@ -504,6 +504,7 @@
   }
 
   function render() {
+    $("game").classList.toggle("game-over", game.phase === "over");
     renderScoreboard();
     renderBoard();
     renderTurn();
