@@ -18,7 +18,7 @@ Names and winner history are saved in the browser on that device when a game sta
 
 Roll four dice and choose one of the displayed pairings. Each sum advances a runner. You can use at most three columns in a turn. Stop to save progress; a bust loses all progress from that turn. Stop after reaching a column's top to claim it. The first player to claim three columns wins. Select **How to play** in the app for the rules.
 
-Black circles show the current turn's runners; coloured circles show saved progress. During a turn, saved circles in inactive columns fade, as does the current player's saved circle in an active column. All saved circles return to normal when the turn ends.
+Black circles show the current turn's runners; coloured circles show saved progress.
 
 When a player claims a third column, the game shows a winner banner and a confetti celebration.
 
