@@ -612,7 +612,6 @@
     }
     game = CantStop.createGame(players);
     window.addEventListener("beforeunload", confirmLeaveGame);
-    prepareAudio();
     $("setup-error").textContent = "";
     $("setup").hidden = true;
     $("history-section").hidden = true;
@@ -621,6 +620,8 @@
     window.scrollTo(0, 0);
     document.documentElement.classList.add("game-active");
     render();
+    if (!fullscreenElement()) enterFullscreen();
+    prepareAudio();
   });
   document.querySelectorAll('input[name="player"]').forEach((input) => input.addEventListener("change", () => { $("setup-error").textContent = ""; }));
   $("new-game").addEventListener("click", () => {
@@ -638,7 +639,7 @@
     $("fullscreen-message").textContent = message;
     $("fullscreen-dialog").showModal();
   }
-  $("fullscreen-toggle").addEventListener("click", async () => {
+  async function enterFullscreen() {
     const root = document.documentElement;
     const standard = document.fullscreenEnabled && root.requestFullscreen && document.exitFullscreen;
     const webkit = document.webkitFullscreenEnabled && root.webkitRequestFullscreen && document.webkitExitFullscreen;
@@ -647,10 +648,21 @@
       return;
     }
     try {
+      if (standard) await root.requestFullscreen();
+      else await root.webkitRequestFullscreen();
+    } catch (error) {
+      console.error("Could not change full screen mode:", error);
+      showFullscreenHelp("Could not change full screen mode. Try again, or on an iPad use Share, then Add to Home Screen.");
+    }
+  }
+  $("fullscreen-toggle").addEventListener("click", async () => {
+    if (!fullscreenElement()) {
+      await enterFullscreen();
+      return;
+    }
+    try {
       if (document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen();
       else if (document.webkitFullscreenElement && document.webkitExitFullscreen) await document.webkitExitFullscreen();
-      else if (standard) await root.requestFullscreen();
-      else await root.webkitRequestFullscreen();
     } catch (error) {
       console.error("Could not change full screen mode:", error);
       showFullscreenHelp("Could not change full screen mode. Try again, or on an iPad use Share, then Add to Home Screen.");

@@ -10,7 +10,7 @@ The board and dice use CSS 3D-style effects. The app does not need Three.js or a
 
 Select at least two players. Edit the human player names, then select **Let's play**. The first selected player starts. Pass the device to the next player when a turn ends.
 
-Select **Full screen** to use more of the screen when the browser supports it. On an iPad where full screen is not available, use Safari's **Share → Add to Home Screen**, then open the game from the Home Screen.
+The game attempts to enter full screen when it starts. Use **Full screen** to enter or exit full screen when the browser supports it. On an iPad where full screen is not available, use Safari's **Share → Add to Home Screen**, then open the game from the Home Screen.
 
 The game prevents pinch and double-tap zoom. In landscape mode on a screen at least 701 pixels wide and 600 pixels high, the game board stays in view without page scrolling. The setup and past winners screen can still scroll.
 

@@ -6,7 +6,12 @@
   --line: #efcf83;
   --orange: #c43153;
   font-family: system-ui, -apple-system, sans-serif;
+  background: var(--paper);
 }
+:root:fullscreen { background: var(--paper); }
+:root:-webkit-full-screen { background: var(--paper); }
+:root:fullscreen::backdrop { background: var(--paper); }
+:root:-webkit-full-screen::backdrop { background: var(--paper); }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--paper); color: var(--ink); touch-action: manipulation; }
