@@ -9,7 +9,7 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--paper); color: var(--ink); }
+body { margin: 0; background: var(--paper); color: var(--ink); touch-action: manipulation; }
 button, input { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: .48; }
@@ -57,7 +57,7 @@ h1 em, h2 em { color: var(--orange); font-weight: 400; }
 .color-input { width: 40px; height: 32px; padding: 0; border: 2px solid #fff; border-radius: 8px; background: none; box-shadow: 0 0 0 2px #95b9f1; cursor: pointer; }
 .player-name { margin-left: 14px; flex: 1; min-width: 0; }
 .player-name label, .computer-name small { display: block; color: #526187; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
-.name-input { display: block; width: 100%; padding: 2px 0; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid #dce2da; font-weight: 700; font-size: 14px; }
+.name-input { display: block; width: 100%; padding: 2px 0; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid #dce2da; font-weight: 700; font-size: 16px; }
 .computer-name { font-size: 14px; font-weight: 700; }
 .computer-name small { margin-top: 5px; }
 .error { min-height: 18px; color: #b74029; font-size: 12px; }
@@ -211,6 +211,28 @@ dialog::backdrop { background: #15241dc9; }
 }
 @media (min-width: 1001px) and (max-width: 1300px) and (orientation: landscape) {
   .game-layout { grid-template-columns: minmax(0, 1fr) 260px; }
+}
+@media (min-width: 701px) and (min-height: 600px) and (orientation: landscape) {
+  html.game-active, html.game-active body { overflow: hidden; overscroll-behavior: none; }
+  .game-active footer { display: none; }
+  .game-active .masthead { height: 60px; }
+  .game-active .game { padding: 8px 0; }
+  .game-active .game-layout { grid-template-columns: minmax(0, 1fr) 260px; gap: 12px; }
+  .game-active .board-scroll { overflow: hidden; }
+  .game-active .board { --step: clamp(20px, calc(7.69vh - 14.23px), 30px); min-width: 0; padding-inline: 12px; }
+  .game-active .turn-card { display: block; padding: 10px; }
+  .game-active .turn-player { margin-top: 6px; }
+  .game-active .status { min-height: 0; margin: 6px 0; line-height: 1.3; }
+  .game-active .scoreboard { gap: 3px; margin: 6px 0; }
+  .game-active .score-item { padding: 3px 7px; }
+  .game-active .score-item .avatar { width: 30px; height: 30px; }
+  .game-active .score-info strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .game-active .dice { margin: 0 0 6px; }
+  .game-active .pairings { gap: 4px; }
+  .game-active .pairing { min-height: 44px; padding: 3px 10px; }
+  .game-active .pair-number { width: 34px; height: 34px; }
+  .game-active .button { min-height: 44px; }
+  .game-active .winner-banner { margin-bottom: 6px; padding: 5px 12px; font-size: 24px; }
 }
 @media (max-width: 380px) {
   .wordmark { font-size: 15px; }

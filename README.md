@@ -12,6 +12,8 @@ Select at least two players. Edit the human player names, then select **Let's pl
 
 Select **Full screen** to use more of the screen when the browser supports it. On an iPad where full screen is not available, use Safari's **Share → Add to Home Screen**, then open the game from the Home Screen.
 
+The game prevents pinch and double-tap zoom. In landscape mode on a screen at least 701 pixels wide and 600 pixels high, the game board stays in view without page scrolling. The setup and past winners screen can still scroll.
+
 Dice rolls (`sounds/dice-rolling.mp3`), busts (`sounds/smash.mp3`), column wins (`sounds/yay.mp3`), and game wins (`sounds/yay-victory.mp3`) make sounds. If a recording cannot load, a fallback sound plays instead. Use the **Sound on/off** button at the top to control them. Check the device's volume and silent mode if you cannot hear them.
 
 Names and winner history are saved in the browser on that device when a game starts or ends. They are not shared between devices or browsers. Clearing browser data can remove them. A shared URL opens a separate pass-and-play game on each device; it does not connect players online.

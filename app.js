@@ -25,6 +25,12 @@
   let audioUnavailable = false;
   let winnerConfetti = null;
 
+  document.addEventListener("gesturestart", (event) => event.preventDefault(), { passive: false });
+  document.addEventListener("gesturechange", (event) => event.preventDefault(), { passive: false });
+  document.addEventListener("touchmove", (event) => {
+    if (event.touches.length > 1) event.preventDefault();
+  }, { passive: false });
+
   function element(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -509,6 +515,7 @@
     $("setup").hidden = false;
     $("history-section").hidden = false;
     $("setup-error").textContent = "";
+    document.documentElement.classList.remove("game-active");
     $("setup").scrollIntoView({ behavior: "smooth" });
   }
 
@@ -596,8 +603,9 @@
     $("history-section").hidden = true;
     $("game").hidden = false;
     $("new-game").hidden = false;
+    window.scrollTo(0, 0);
+    document.documentElement.classList.add("game-active");
     render();
-    $("game").scrollIntoView({ behavior: "smooth" });
   });
   document.querySelectorAll('input[name="player"]').forEach((input) => input.addEventListener("change", () => { $("setup-error").textContent = ""; }));
   $("new-game").addEventListener("click", () => {
