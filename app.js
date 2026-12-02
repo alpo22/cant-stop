@@ -116,7 +116,7 @@
         const tokens = element("span", "tokens-remaining");
         tokens.setAttribute("role", "img");
         tokens.setAttribute("aria-label", `${remaining} ${remaining === 1 ? "token" : "tokens"} left`);
-        for (let i = 0; i < remaining; i++) tokens.append(element("span", "remaining-token"));
+        for (let i = 0; i < remaining; i++) tokens.append(element("span", `remaining-token ${player.toLowerCase()}`));
         info.append(tokens);
       }
       const score = element("span", "score-count", `${game.claimed.filter((owner) => owner === player).length} / 3`);

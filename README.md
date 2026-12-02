@@ -24,7 +24,7 @@ The browser may ask for confirmation before you refresh or leave during a game. 
 Roll four dice and choose one of the displayed pairings. Each sum advances a runner. You can use at most three columns in a turn. Stop to save progress; a bust loses all progress from that turn. Stop after reaching a column's top to claim it. The first player to claim three columns wins. Select **How to play** in the app for the rules.
 
 Black circles show the current turn's runners; coloured circles show saved progress.
-Black circles on the current player's card show the turn tokens still available.
+Coloured circles on the current player's card show the turn tokens still available.
 
 When a player claims a third column, the game shows a winner banner and a confetti celebration.
 
