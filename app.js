@@ -105,10 +105,19 @@
     const scoreboard = $("scoreboard");
     scoreboard.replaceChildren();
     game.players.forEach((player, index) => {
-      const item = element("div", `score-item${game.phase !== "over" && index === game.current ? " active" : ""}`);
+      const active = game.phase !== "over" && index === game.current;
+      const item = element("div", `score-item${active ? " active" : ""}`);
       const avatar = element("span", `avatar ${player.toLowerCase()}`, player);
       const info = element("div", "score-info");
-      info.append(element("strong", "", names[player]), element("small", "", game.phase !== "over" && index === game.current ? "PLAYING NOW" : "PLAYER"));
+      info.append(element("strong", "", names[player]), element("small", "", active ? "PLAYING NOW" : "PLAYER"));
+      if (active) {
+        const remaining = 3 - Object.keys(game.runners).length;
+        const tokens = element("span", "tokens-remaining");
+        tokens.setAttribute("role", "img");
+        tokens.setAttribute("aria-label", `${remaining} ${remaining === 1 ? "token" : "tokens"} left`);
+        for (let i = 0; i < remaining; i++) tokens.append(element("span", "remaining-token"));
+        info.append(tokens);
+      }
       const score = element("span", "score-count", `${game.claimed.filter((owner) => owner === player).length} / 3`);
       item.append(avatar, info, score);
       scoreboard.append(item);
