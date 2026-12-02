@@ -310,6 +310,7 @@
   function stopTurn() {
     const claimedBefore = game.claimed.filter(Boolean).length;
     CantStop.bank(game);
+    if (game.phase === "over") window.removeEventListener("beforeunload", confirmLeaveGame);
     if (game.winner) playVictorySound();
     else if (game.claimed.filter(Boolean).length > claimedBefore) playWinSound();
     if (game.winner) saveWinner(game.winner);
@@ -508,7 +509,13 @@
     scheduleComputer();
   }
 
+  function confirmLeaveGame(event) {
+    event.preventDefault();
+    event.returnValue = "";
+  }
+
   function showSetup() {
+    window.removeEventListener("beforeunload", confirmLeaveGame);
     clearTimeout(computerTimer);
     computerTimer = null;
     game = null;
@@ -603,6 +610,7 @@
       console.error("Could not save player names:", error);
     }
     game = CantStop.createGame(players);
+    window.addEventListener("beforeunload", confirmLeaveGame);
     prepareAudio();
     $("setup-error").textContent = "";
     $("setup").hidden = true;

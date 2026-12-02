@@ -18,6 +18,8 @@ Dice rolls (`sounds/dice-rolling.mp3`), busts (`sounds/smash.mp3`), column wins 
 
 Names and winner history are saved in the browser on that device when a game starts or ends. They are not shared between devices or browsers. Clearing browser data can remove them. A shared URL opens a separate pass-and-play game on each device; it does not connect players online.
 
+The browser may ask for confirmation before you refresh or leave during a game. This warning depends on the browser and may not appear in all cases. The current game is not saved and cannot be restored after a refresh.
+
 Roll four dice and choose one of the displayed pairings. Each sum advances a runner. You can use at most three columns in a turn. Stop to save progress; a bust loses all progress from that turn. Stop after reaching a column's top to claim it. The first player to claim three columns wins. Select **How to play** in the app for the rules.
 
 Black circles show the current turn's runners; coloured circles show saved progress.
