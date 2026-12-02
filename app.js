@@ -371,12 +371,12 @@
       .finally(() => { samplesLoading[key] = false; });
   }
 
-  function playSample(key, delay = 0) {
+  function playSample(key) {
     if (!samples[key]) return false;
     const source = audioContext.createBufferSource();
     source.buffer = samples[key];
     source.connect(audioContext.destination);
-    source.start(audioContext.currentTime + delay);
+    source.start(audioContext.currentTime);
     return true;
   }
 
@@ -427,9 +427,8 @@
   function playBustSound() {
     if (!soundEnabled || audioUnavailable || !audioContext || audioContext.state !== "running") return;
     try {
-      const delay = samples.dice ? samples.dice.duration : 0.35;
-      if (playSample("bust", delay)) return;
-      const start = audioContext.currentTime + delay;
+      if (playSample("bust")) return;
+      const start = audioContext.currentTime;
       const oscillator = audioContext.createOscillator();
       const gain = audioContext.createGain();
       oscillator.type = "sawtooth";
@@ -475,15 +474,16 @@
   function rollDice() {
     const player = game.players[game.current];
     const canMove = CantStop.roll(game, CantStop.randomDice());
-    playDiceSound();
     if (!canMove) {
       playBustSound();
       bustPending = true;
       $("bust-message").textContent = `${names[player]} can't move and loses the progress made this turn.`;
       $("bust-next").textContent = `Next up: ${names[game.players[game.current]]}`;
+      $("bust-dialog").showModal();
+    } else {
+      playDiceSound();
     }
     render();
-    if (bustPending) $("bust-dialog").showModal();
   }
 
   function scheduleComputer() {

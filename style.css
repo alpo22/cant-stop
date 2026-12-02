@@ -161,7 +161,7 @@ dialog::backdrop { background: #15241dc9; }
 .confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; }
 #confetti-message { margin: 0 0 16px; color: #a1432e; font-size: 13px; }
 #fullscreen-message { margin: 14px 0 24px; color: #435577; line-height: 1.6; }
-.bust-dialog { width: min(440px, calc(100% - 32px)); padding: 32px; border: 5px solid #ff8191; border-radius: 22px; background: #fff3ef; text-align: center; box-shadow: 0 12px 0 #9c1933, 0 20px 35px #31000c66; }
+.bust-dialog { position: fixed; inset: 0; margin: auto; width: min(440px, calc(100% - 32px)); padding: 32px; border: 5px solid #ff8191; border-radius: 22px; background: #fff3ef; text-align: center; box-shadow: 0 12px 0 #9c1933, 0 20px 35px #31000c66; }
 .bust-icon { display: grid; place-items: center; width: 66px; height: 66px; margin: 0 auto; border-radius: 50%; background: #c62542; color: white; font-size: 46px; font-weight: 900; box-shadow: 0 5px 0 #8e1730; }
 .bust-dialog h2 { margin: 18px 0 12px; color: #b71836; font-family: system-ui, -apple-system, sans-serif; font-size: clamp(52px, 12vw, 76px); font-weight: 900; letter-spacing: -3px; line-height: 1; }
 .bust-dialog p { color: #572232; font-size: 18px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
