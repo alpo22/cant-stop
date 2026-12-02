@@ -24,7 +24,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid #9a2285; outline-
 .wordmark { color: var(--ink); text-decoration: none; font-size: 19px; font-weight: 800; letter-spacing: -.8px; white-space: nowrap; margin-right: auto; }
 .mark { display: inline-grid; place-items: center; background: var(--ink); color: #fff; width: 29px; height: 29px; border-radius: 50%; margin-right: 5px; font-family: Georgia, serif; }
 .wordmark-dot, .accent { color: var(--orange); }
-.section-label, .eyebrow, .card-footnote, .setup-footer, footer, .pairings-label, .latest-winner { font-size: 10px; letter-spacing: 1.4px; font-weight: 800; }
+.section-label, .eyebrow, .card-footnote, .setup-footer, .pairings-label, .latest-winner { font-size: 10px; letter-spacing: 1.4px; font-weight: 800; }
 .text-button { border: 0; background: none; color: var(--ink); font-size: 10px; letter-spacing: 1px; font-weight: 800; padding: 15px 0; white-space: nowrap; }
 .text-button span { color: var(--orange); font-size: 17px; margin-left: 9px; }
 .text-button .fullscreen-label { color: inherit; font-size: inherit; margin: 0; }
@@ -84,8 +84,6 @@ h1 em, h2 em { color: var(--orange); font-weight: 400; }
 .history-total small { color: #526187; font-size: 9px; }
 .latest-winner { color: #526187; margin-top: 15px; line-height: 1.5; }
 .storage-message { color: #a1432e; font-size: 13px; margin-bottom: 15px; }
-footer { border-top: 2px solid #efcf83; padding: 25px 0; display: flex; justify-content: space-between; color: #5d6783; }
-footer b { color: var(--orange); }
 .game { padding: 12px 0 32px; }
 .winner-banner { margin-bottom: 12px; padding: 12px 20px; border: 3px solid #e8a320; border-radius: 12px; background: #ffe36a; color: #172a59; font-size: clamp(24px, 4vw, 36px); font-weight: 900; text-align: center; overflow-wrap: anywhere; }
 .game-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; }
@@ -216,7 +214,6 @@ dialog::backdrop { background: #15241dc9; }
 }
 @media (min-width: 701px) and (min-height: 600px) and (orientation: landscape) {
   html.game-active, html.game-active body { overflow: hidden; overscroll-behavior: none; }
-  .game-active footer { display: none; }
   .game-active .masthead { height: 60px; }
   .game-active .game { padding: 8px 0; }
   .game-active .game-layout { grid-template-columns: minmax(0, 1fr) 260px; gap: 12px; }
@@ -255,7 +252,6 @@ dialog::backdrop { background: #15241dc9; }
   .game-heading { align-items: start; }
   .game-heading h1 { font-size: 50px; }
   .turn-card { display: block; }
-  footer { font-size: 8px; gap: 10px; }
 }
 @media (max-width: 380px) {
   .masthead { gap: 3px; }
