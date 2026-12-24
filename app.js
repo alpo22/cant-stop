@@ -605,6 +605,21 @@
     $("computer-skill-name").textContent = name.toUpperCase();
   }
 
+  // Moves the slider to the finger at once. Without this, iOS needs a precise hold on the handle and can select text.
+  function followTouch(event) {
+    event.preventDefault();
+    const slider = event.currentTarget;
+    const box = slider.getBoundingClientRect();
+    const thumb = parseFloat(getComputedStyle(slider).getPropertyValue("--thumb"));
+    const share = (event.targetTouches[0].clientX - box.left - thumb / 2) / (box.width - thumb);
+    const min = Number(slider.min);
+    const max = Number(slider.max);
+    const value = Math.round(min + Math.min(1, Math.max(0, share)) * (max - min));
+    if (value === Number(slider.value)) return;
+    slider.value = String(value);
+    slider.dispatchEvent(new Event("input"));
+  }
+
   function loadSkill() {
     let skill = CantStop.DEFAULT_SKILL;
     try {
@@ -616,6 +631,8 @@
     }
     $("computer-skill").max = String(CantStop.SKILLS.length);
     applySkill(skill);
+    $("computer-skill").addEventListener("touchstart", followTouch, { passive: false });
+    $("computer-skill").addEventListener("touchmove", followTouch, { passive: false });
     $("computer-skill").addEventListener("input", (event) => {
       applySkill(Number(event.target.value));
       try {
