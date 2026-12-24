@@ -27,7 +27,6 @@ button:focus-visible, input:focus-visible { outline: 3px solid #9a2285; outline-
 .section-label, .eyebrow, .card-footnote, .setup-footer, .pairings-label, .latest-winner { font-size: 10px; letter-spacing: 1.4px; font-weight: 800; }
 .text-button { border: 0; background: none; color: var(--ink); font-size: 10px; letter-spacing: 1px; font-weight: 800; padding: 15px 0; white-space: nowrap; }
 .text-button span { color: var(--orange); font-size: 17px; margin-left: 9px; }
-.text-button .fullscreen-label { color: inherit; font-size: inherit; margin: 0; }
 .sound-toggle { padding-inline: 8px; }
 .setup { display: grid; grid-template-columns: 1.1fr .9fr; gap: 10%; align-items: center; padding: 76px 0 85px; }
 .eyebrow { color: #3b5ea3; display: flex; align-items: center; gap: 10px; }
@@ -163,7 +162,6 @@ dialog::backdrop { background: #15241dc9; }
 .winner-dialog h2 { margin: 20px 0 28px; color: #b71836; font-family: system-ui, -apple-system, sans-serif; font-size: clamp(34px, 8vw, 56px); font-weight: 900; line-height: 1.1; overflow-wrap: anywhere; }
 .confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; }
 #confetti-message { margin: 0 0 16px; color: #a1432e; font-size: 13px; }
-#fullscreen-message { margin: 14px 0 24px; color: #435577; line-height: 1.6; }
 .bust-dialog { position: fixed; inset: 0; margin: auto; width: min(440px, calc(100% - 32px)); padding: 32px; border: 5px solid #ff8191; border-radius: 22px; background: #fff3ef; text-align: center; box-shadow: 0 12px 0 #9c1933, 0 20px 35px #31000c66; }
 .bust-icon { display: grid; place-items: center; width: 66px; height: 66px; margin: 0 auto; border-radius: 50%; background: #c62542; color: white; font-size: 46px; font-weight: 900; box-shadow: 0 5px 0 #8e1730; }
 .bust-dialog h2 { margin: 18px 0 12px; color: #b71836; font-family: system-ui, -apple-system, sans-serif; font-size: clamp(52px, 12vw, 76px); font-weight: 900; letter-spacing: -3px; line-height: 1; }
@@ -244,9 +242,7 @@ dialog::backdrop { background: #15241dc9; }
   .masthead .sound-toggle { padding-inline: 0; }
   .masthead .text-button { font-size: 9px; letter-spacing: .3px; }
   .masthead .text-button span { margin-left: 3px; }
-  .masthead .fullscreen-label { display: none; }
   .masthead .text-button span[aria-hidden="true"] { display: none; }
-  .masthead .fullscreen-toggle span[aria-hidden="true"] { display: inline; }
   .setup { grid-template-columns: 1fr; gap: 35px; padding: 50px 0; }
   .setup h1 { font-size: 65px; }
   .hero-dice { margin: 25px 0; }

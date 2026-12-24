@@ -631,47 +631,18 @@
   function fullscreenElement() {
     return document.fullscreenElement || document.webkitFullscreenElement;
   }
-  function updateFullscreenButton() {
-    const active = Boolean(fullscreenElement());
-    $("fullscreen-toggle").setAttribute("aria-label", active ? "Exit full screen" : "Enter full screen");
-    $("fullscreen-toggle").querySelector(".fullscreen-label").textContent = active ? "EXIT FULL SCREEN" : "FULL SCREEN";
-  }
-  function showFullscreenHelp(message) {
-    $("fullscreen-message").textContent = message;
-    $("fullscreen-dialog").showModal();
-  }
   async function enterFullscreen() {
     const root = document.documentElement;
     const standard = document.fullscreenEnabled && root.requestFullscreen && document.exitFullscreen;
     const webkit = document.webkitFullscreenEnabled && root.webkitRequestFullscreen && document.webkitExitFullscreen;
-    if (!standard && !webkit) {
-      showFullscreenHelp("Full screen is not available in this browser. On an iPad, use Share, then Add to Home Screen. Open the game from your Home Screen for more space.");
-      return;
-    }
+    if (!standard && !webkit) return;
     try {
       if (standard) await root.requestFullscreen();
       else await root.webkitRequestFullscreen();
     } catch (error) {
-      console.error("Could not change full screen mode:", error);
-      showFullscreenHelp("Could not change full screen mode. Try again, or on an iPad use Share, then Add to Home Screen.");
+      console.error("Could not enter full screen mode:", error);
     }
   }
-  $("fullscreen-toggle").addEventListener("click", async () => {
-    if (!fullscreenElement()) {
-      await enterFullscreen();
-      return;
-    }
-    try {
-      if (document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen();
-      else if (document.webkitFullscreenElement && document.webkitExitFullscreen) await document.webkitExitFullscreen();
-    } catch (error) {
-      console.error("Could not change full screen mode:", error);
-      showFullscreenHelp("Could not change full screen mode. Try again, or on an iPad use Share, then Add to Home Screen.");
-    }
-  });
-  document.addEventListener("fullscreenchange", updateFullscreenButton);
-  document.addEventListener("webkitfullscreenchange", updateFullscreenButton);
-  $("close-fullscreen").addEventListener("click", () => $("fullscreen-dialog").close());
   $("rules-button").addEventListener("click", () => $("rules-dialog").showModal());
   $("sound-toggle").addEventListener("click", () => {
     soundEnabled = !soundEnabled;
