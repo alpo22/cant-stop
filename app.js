@@ -330,7 +330,11 @@
     $("confetti-message").hidden = true;
     try {
       if (typeof window.confetti !== "function") throw new Error("Confetti library is not available.");
-      winnerConfetti = window.confetti.create($("confetti"), { resize: true, disableForReducedMotion: true });
+      // Set the size here: the library measures the turned canvas incorrectly in portrait.
+      const canvas = $("confetti");
+      canvas.width = canvas.clientWidth;
+      canvas.height = canvas.clientHeight;
+      winnerConfetti = window.confetti.create(canvas, { disableForReducedMotion: true });
       const options = { particleCount: 90, spread: 75, startVelocity: 48, colors: ["#c62551", "#3156bb", "#00795d", "#e8a320"] };
       winnerConfetti({ ...options, angle: 60, origin: { x: 0.1, y: 0.7 } });
       winnerConfetti({ ...options, angle: 120, origin: { x: 0.9, y: 0.7 } });
@@ -650,7 +654,7 @@
     $("history-section").hidden = true;
     $("game").hidden = false;
     $("new-game").hidden = false;
-    window.scrollTo(0, 0);
+    document.body.scrollTo(0, 0);
     document.documentElement.classList.add("game-active");
     render();
     if (!fullscreenElement()) enterFullscreen();
@@ -673,7 +677,26 @@
       else await root.webkitRequestFullscreen();
     } catch (error) {
       console.error("Could not enter full screen mode:", error);
+      return;
     }
+    try {
+      await screen.orientation.lock("landscape");
+    } catch {
+      // Many browsers, such as Safari, cannot lock. The styles keep the layout landscape.
+    }
+  }
+  let landscapeAngle = null;
+  // In portrait, turn the layout to the side that matches the last landscape position.
+  function followOrientation() {
+    const { type, angle } = screen.orientation;
+    if (type.startsWith("landscape")) landscapeAngle = angle;
+    else if (landscapeAngle !== null) {
+      document.documentElement.classList.toggle("turn-left", (landscapeAngle - angle + 360) % 360 === 270);
+    }
+  }
+  if (screen.orientation) {
+    followOrientation();
+    screen.orientation.addEventListener("change", followOrientation);
   }
   $("rules-button").addEventListener("click", () => $("rules-dialog").showModal());
   $("sound-toggle").addEventListener("click", () => {

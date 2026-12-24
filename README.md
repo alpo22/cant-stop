@@ -12,6 +12,8 @@ Select at least two players. Edit the human player names, then select **Let's pl
 
 The game enters full screen when it starts, if the browser supports it. On an iPad, use Safari's **Share → Add to Home Screen**, then open the game from the Home Screen.
 
+The game always uses a landscape layout on touch devices. If you turn the device to portrait, the layout stays in the same position on the device.
+
 The game prevents pinch and double-tap zoom. In landscape mode on a screen at least 701 pixels wide and 600 pixels high, the game board stays in view without page scrolling. The setup and past winners screen can still scroll.
 
 Dice rolls (`sounds/dice-rolling.mp3`), busts (`sounds/smash.mp3`), column wins (`sounds/yay.mp3`), and game wins (`sounds/yay-victory.mp3`) make sounds. If a recording cannot load, a fallback sound plays instead. Use the **Sound on/off** button at the top to control them. Check the device's volume and silent mode if you cannot hear them.
