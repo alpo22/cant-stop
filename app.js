@@ -17,7 +17,7 @@
   let computerSkill = CantStop.DEFAULT_SKILL;
   let history = [];
   let historyAvailable = true;
-  let names = { H: "H", J: "J", K: "K", C: "Computer" };
+  let names = { H: "Hannah", J: "Jamie", K: "Kerri", C: "Computer" };
   let lastRenderedDice = null;
   let bustPending = false;
   let audioContext = null;
