@@ -138,7 +138,7 @@
     { name: "Easy", caution: 0.35, watchesRace: false },
     { name: "Medium", caution: 0.2, watchesRace: false },
     { name: "Hard", caution: 0.08, watchesRace: true },
-    { name: "Expert", caution: 0, watchesRace: true },
+    { name: "Expert", caution: 0.03, watchesRace: true },
   ];
   const DEFAULT_SKILL = 4;
   const RACE_WEIGHT = 2;
