@@ -245,6 +245,7 @@
   function renderTurn() {
     const player = game.players[game.current];
     renderDice();
+    $("roll-count").textContent = `ROLLS THIS TURN: ${game.rolls}`;
     const pairings = $("pairings");
     const actions = $("actions");
     pairings.replaceChildren();

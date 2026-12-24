@@ -26,6 +26,7 @@
       runners: {},
       phase: "roll",
       dice: null,
+      rolls: 0,
       options: [],
       message: `${players[0]} goes first.`,
       winner: null,
@@ -66,6 +67,7 @@
   function nextTurn(game, message) {
     game.current = (game.current + 1) % game.players.length;
     game.runners = {};
+    game.rolls = 0;
     game.phase = "roll";
     game.options = [];
     game.message = `${message} ${game.players[game.current]}'s turn.`;
@@ -77,6 +79,7 @@
       throw new Error("A roll must contain four dice from 1 to 6.");
     }
     game.dice = [...dice];
+    game.rolls += 1;
     game.options = optionsFor(game, dice);
     if (!game.options.length) {
       const player = game.players[game.current];

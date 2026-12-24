@@ -146,6 +146,7 @@ h1 em, h2 em { color: var(--orange); font-weight: 400; }
 @media (prefers-reduced-motion: reduce) {
   .die.rolling .die-face { animation: none; }
 }
+.roll-count { margin: 0 0 8px; color: #365392; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-align: center; }
 .pairings { display: grid; gap: 7px; }
 .pairings-label { color: #365392; margin-bottom: 4px; }
 .pairing { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; min-height: 60px; border: 2px solid #95b9f1; border-radius: 9px; background: #edf5ff; color: var(--ink); text-align: left; padding: 8px 14px; font-weight: 700; }

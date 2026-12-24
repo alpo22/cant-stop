@@ -162,3 +162,19 @@ for (const [skill, games] of [[1, 50], [2, 3], [3, 3], [4, 3], [5, 3]]) test(`co
     assert.equal(game.claimed.filter((owner) => owner === game.winner).length, 3);
   }
 });
+
+test("counts the rolls in a turn and resets the count for the next turn", () => {
+  const game = Game.createGame(["H", "J"]);
+  assert.equal(game.rolls, 0);
+  Game.roll(game, [1, 2, 3, 4]);
+  Game.choose(game, 0);
+  Game.roll(game, [1, 2, 3, 4]);
+  assert.equal(game.rolls, 2);
+  Game.choose(game, 0);
+  Game.bank(game);
+  assert.equal(game.rolls, 0);
+
+  game.claimed = Array(11).fill("H");
+  assert.equal(Game.roll(game, [1, 2, 3, 4]), false);
+  assert.equal(game.rolls, 0);
+});
