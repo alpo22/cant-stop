@@ -17,7 +17,13 @@ The game prevents pinch and double-tap zoom. In landscape mode on a screen at le
 Dice rolls (`sounds/dice-rolling.mp3`), busts (`sounds/smash.mp3`), column wins (`sounds/yay.mp3`), and game wins (`sounds/yay-victory.mp3`) make sounds. If a recording cannot load, a fallback sound plays instead. Use the **Sound on/off** button at the top to control them. Check the device's volume and silent mode if you cannot hear them.
 On a bust, the smash sound plays immediately instead of the dice sound.
 
-Names and winner history are saved in the browser on that device when a game starts or ends. They are not shared between devices or browsers. Clearing browser data can remove them. A shared URL opens a separate pass-and-play game on each device; it does not connect players online.
+Set the computer player's **Skill** slider on the setup screen. The browser saves the slider position for the next game. There are five levels:
+
+- **Beginner** stops after three spaces or at the top of a column.
+- **Easy** and **Medium** calculate the chance of a bust. They roll for longer on good columns, such as 6, 7, and 8, but they are careful.
+- **Hard** and **Expert** also compare the players' positions. They take more risk when they are behind and less risk when they are ahead. Expert is the least careful.
+
+Names, the computer skill, and winner history are saved in the browser on that device when a game starts or ends. They are not shared between devices or browsers. Clearing browser data can remove them. A shared URL opens a separate pass-and-play game on each device; it does not connect players online.
 
 The browser may ask for confirmation before you refresh or leave during a game. This warning depends on the browser and may not appear in all cases. The current game is not saved and cannot be restored after a refresh.
 

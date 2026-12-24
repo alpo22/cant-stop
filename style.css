@@ -60,10 +60,11 @@ h1 em, h2 em { color: var(--orange); font-weight: 400; }
 .color-pick { display: grid; justify-items: center; gap: 3px; margin-left: auto; color: #526187; font-size: 8px; font-weight: 800; letter-spacing: 1px; }
 .color-input { width: 40px; height: 32px; padding: 0; border: 2px solid #fff; border-radius: 8px; background: none; box-shadow: 0 0 0 2px #95b9f1; cursor: pointer; }
 .player-name { margin-left: 14px; flex: 1; min-width: 0; }
-.player-name label, .computer-name small { display: block; color: #526187; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
+.player-name label { display: block; color: #526187; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
 .name-input { display: block; width: 100%; padding: 2px 0; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid #dce2da; font-weight: 700; font-size: 16px; }
 .computer-name { font-size: 14px; font-weight: 700; }
-.computer-name small { margin-top: 5px; }
+.player-name .computer-name + label { margin-top: 3px; }
+.skill-input { display: block; width: calc(100% - 14px); height: 26px; margin: 0; accent-color: var(--ink); cursor: pointer; }
 .error { min-height: 18px; color: #b74029; font-size: 12px; }
 .button { min-height: 54px; width: 100%; padding: 0 20px; border: 2px solid #284ba8; border-radius: 9px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; }
 .button span { font-size: 18px; margin-left: auto; }

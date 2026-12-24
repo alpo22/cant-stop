@@ -99,23 +99,63 @@ test("rejects invalid actions and dice", () => {
   assert.throws(() => Game.roll(game, [1, 2, 3]));
 });
 
-test("computer stops on a summit or after gaining three spaces", () => {
+test("beginner computer stops on a summit or after gaining three spaces", () => {
   const game = Game.createGame(["C", "H"]);
   game.runners = { 7: 3 };
-  assert.equal(Game.computerShouldBank(game), true);
+  assert.equal(Game.computerShouldBank(game, 1), true);
   game.runners = { 2: 3 };
   game.progress.C[0] = 2;
-  assert.equal(Game.computerShouldBank(game), true);
+  assert.equal(Game.computerShouldBank(game, 1), true);
   game.runners = { 7: 1 };
-  assert.equal(Game.computerShouldBank(game), false);
+  assert.equal(Game.computerShouldBank(game, 1), false);
 });
 
-test("computer can complete repeated games under normal rules", () => {
-  for (let iteration = 0; iteration < 50; iteration++) {
+test("skilled computer rolls for longer on good columns, and more so at higher skill", () => {
+  const spacesBeforeStop = (columns, skill) => {
+    const game = Game.createGame(["C", "H"]);
+    game.runners = Object.fromEntries(columns.map((column) => [column, 1]));
+    let spaces = 3;
+    while (!Game.computerShouldBank(game, skill)) game.runners[columns[spaces++ % 3]]++;
+    return spaces;
+  };
+  let previous = spacesBeforeStop([6, 7, 8], 1);
+  for (const skill of [2, 3, 4, 5]) {
+    const good = spacesBeforeStop([6, 7, 8], skill);
+    assert.ok(good > spacesBeforeStop([2, 3, 12], skill));
+    assert.ok(good > previous);
+    previous = good;
+  }
+});
+
+test("skilled computer takes more risk when it is behind", () => {
+  const spacesBeforeStop = (opponentClaims, opponentProgress) => {
+    const game = Game.createGame(["C", "H"]);
+    for (const column of opponentClaims) game.claimed[column] = "H";
+    game.progress.H[7] = opponentProgress;
+    for (let spaces = 1; spaces <= 11; spaces++) {
+      game.runners = { 5: 2, 6: 2, 7: spaces };
+      if (Game.computerShouldBank(game, 5)) return spaces;
+    }
+    return 12;
+  };
+  assert.ok(spacesBeforeStop([0, 10], 8) > spacesBeforeStop([], 0));
+});
+
+test("skilled computer stops when it has won, and rejects an invalid skill", () => {
+  const game = Game.createGame(["C", "H"]);
+  game.claimed[0] = "C";
+  game.claimed[1] = "C";
+  game.runners = { 7: 13 };
+  for (const skill of [1, 2, 3, 4, 5]) assert.equal(Game.computerShouldBank(game, skill), true);
+  for (const skill of [0, 6, 2.5]) assert.throws(() => Game.computerShouldBank(game, skill));
+});
+
+for (const [skill, games] of [[1, 50], [2, 3], [3, 3], [4, 3], [5, 3]]) test(`computer at skill ${skill} can complete repeated games under normal rules`, () => {
+  for (let iteration = 0; iteration < games; iteration++) {
     const game = Game.createGame(["H", "C"]);
     for (let turn = 0; turn < 10000 && game.phase !== "over"; turn++) {
-      if (game.phase === "choose") Game.choose(game, Game.chooseComputerOption(game));
-      else if (game.phase === "decision" && Game.computerShouldBank(game)) Game.bank(game);
+      if (game.phase === "choose") Game.choose(game, Game.chooseComputerOption(game, skill));
+      else if (game.phase === "decision" && Game.computerShouldBank(game, skill)) Game.bank(game);
       else Game.roll(game, Game.randomDice());
     }
     assert.equal(game.phase, "over");

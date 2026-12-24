@@ -5,6 +5,7 @@
   const storageKey = "cant-stop-winners-v1";
   const namesKey = "cant-stop-player-names-v1";
   const colorsKey = "cant-stop-player-colors-v1";
+  const skillKey = "cant-stop-computer-skill-v1";
   const defaultColors = { H: "#c62551", J: "#00795d", K: "#985300", C: "#395bc8" };
   const colors = { ...defaultColors };
   const dicePips = [
@@ -13,6 +14,7 @@
   ];
   let game = null;
   let computerTimer = null;
+  let computerSkill = CantStop.DEFAULT_SKILL;
   let history = [];
   let historyAvailable = true;
   let names = { H: "H", J: "J", K: "K", C: "Computer" };
@@ -491,8 +493,8 @@
     computerTimer = setTimeout(() => {
       computerTimer = null;
       if (!game || game.players[game.current] !== "C" || game.phase === "over") return;
-      if (game.phase === "choose") CantStop.choose(game, CantStop.chooseComputerOption(game));
-      else if (game.phase === "decision" && CantStop.computerShouldBank(game)) {
+      if (game.phase === "choose") CantStop.choose(game, CantStop.chooseComputerOption(game, computerSkill));
+      else if (game.phase === "decision" && CantStop.computerShouldBank(game, computerSkill)) {
         stopTurn();
         return;
       } else {
@@ -589,6 +591,36 @@
     }
   }
 
+  function applySkill(skill) {
+    computerSkill = skill;
+    const name = CantStop.SKILLS[skill - 1].name;
+    $("computer-skill").value = String(skill);
+    $("computer-skill").setAttribute("aria-valuetext", name);
+    $("computer-skill-name").textContent = name.toUpperCase();
+  }
+
+  function loadSkill() {
+    let skill = CantStop.DEFAULT_SKILL;
+    try {
+      const saved = Number(localStorage.getItem(skillKey));
+      if (Number.isInteger(saved) && saved >= 1 && saved <= CantStop.SKILLS.length) skill = saved;
+    } catch (error) {
+      $("storage-message").textContent = "The saved computer skill could not be loaded. You can still set it for this game.";
+      console.error("Could not load the computer skill:", error);
+    }
+    $("computer-skill").max = String(CantStop.SKILLS.length);
+    applySkill(skill);
+    $("computer-skill").addEventListener("input", (event) => {
+      applySkill(Number(event.target.value));
+      try {
+        localStorage.setItem(skillKey, String(computerSkill));
+      } catch (error) {
+        $("storage-message").textContent = "The computer skill could not be saved on this device. You can still play.";
+        console.error("Could not save the computer skill:", error);
+      }
+    });
+  }
+
   $("start-button").addEventListener("click", () => {
     const players = Array.from(document.querySelectorAll('input[name="player"]:checked'), (input) => input.value);
     if (players.length < 2) {
@@ -664,6 +696,7 @@
   $("got-it").addEventListener("click", () => $("rules-dialog").close());
   loadNames();
   loadColors();
+  loadSkill();
   loadHistory();
   renderHistory();
 })();
