@@ -150,6 +150,7 @@
       board.cells[column] = [];
       for (let position = length; position >= 1; position--) {
         const cell = element("div", `cell${position === length ? " summit" : ""}`);
+        cell.style.setProperty("--position", position);
         board.cells[column][position] = cell;
         cells.append(cell);
       }
@@ -209,7 +210,11 @@
     }
 
     CantStop.LENGTHS.forEach((length, column) => {
-      board.tracks[column].track.classList.toggle("claimed", Boolean(game.claimed[column]));
+      const owner = game.claimed[column];
+      const { track } = board.tracks[column];
+      track.classList.toggle("claimed", Boolean(owner));
+      if (owner) track.dataset.owner = owner.toLowerCase();
+      else delete track.dataset.owner;
       for (let position = 1; position <= length; position++) {
         const descriptions = game.players.filter((player) => game.progress[player][column] === position).map((player) => `${names[player]} saved`);
         if (Number(game.runners[column + 2]) === position) descriptions.push(`${names[current]} this turn`);

@@ -128,14 +128,19 @@ h1 em, h2 em { color: var(--orange); font-weight: 400; }
 .cell { display: grid; place-items: center; height: var(--step); }
 .cell::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: #6c6e92; box-shadow: inset 0 2px 3px #0000004d, 0 1px 0 #ffffffb3; }
 .cell.summit::before { box-shadow: inset 0 2px 3px #0000004d, 0 0 0 3px #fff, 0 0 0 5px #2b4aa8; }
-.track.claimed .cell::before { opacity: .35; }
+.track[data-owner="h"] { --owner: var(--player-h, #c62551); }
+.track[data-owner="j"] { --owner: var(--player-j, #00795d); }
+.track[data-owner="k"] { --owner: var(--player-k, #985300); }
+.track[data-owner="c"] { --owner: var(--player-c, #395bc8); }
+/* The dots fill from the bottom to the top when a player claims the column. */
+.track.claimed .cell::before { background-color: var(--owner); opacity: .65; transition: background-color .3s, opacity .3s; transition-delay: calc(var(--position) * 60ms); }
 .piece { position: absolute; z-index: 2; left: 50%; bottom: calc((var(--pos, 0) - 1) * var(--step) + 2px); display: grid; place-items: center; width: 26px; height: 26px; margin-left: -13px; border: 2px solid #ffffffb3; border-radius: 50%; background-image: linear-gradient(160deg, #ffffff66, transparent 45%, #00000030); box-shadow: 0 4px 0 #0000004d, 0 7px 6px #0b1d4a55; font-size: 11px; font-weight: 800; transform: translateX(var(--dx, 0px)); transition: bottom .7s cubic-bezier(.34, 1.45, .5, 1), opacity .35s, transform .35s; }
 .piece.entering, .piece.leaving { opacity: 0; }
 .piece.runner { background-color: #000; color: #fff; border-color: #fff; animation: runner-glow .9s ease-in-out infinite alternate; }
 .piece.win { width: 34px; height: 34px; margin-left: -17px; bottom: calc((var(--pos, 0) - 1) * var(--step) - 2px); border-color: #ffd84f; font-size: 14px; }
 @keyframes runner-glow { to { filter: brightness(1.2) drop-shadow(0 0 6px #ffe36a); } }
 @media (prefers-reduced-motion: reduce) {
-  .piece { transition: none; }
+  .piece, .track.claimed .cell::before { transition: none; }
   .piece.runner { animation: none; }
 }
 .turn-card { padding: 24px; }
