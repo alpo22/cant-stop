@@ -40,6 +40,10 @@
     return node;
   }
 
+  function initial(name, fallback) {
+    return (Array.from(name.trim())[0] || fallback).toUpperCase();
+  }
+
   function loadHistory() {
     try {
       const saved = localStorage.getItem(storageKey);
@@ -93,7 +97,7 @@
     }
     for (const { player, name, count } of winners.values()) {
       const item = element("div", "history-total");
-      item.append(element("span", `avatar ${player.toLowerCase()}`, player), element("span", "winner-name", name), element("strong", "", String(count)), element("small", "", count === 1 ? "WIN" : "WINS"));
+      item.append(element("span", `avatar ${player.toLowerCase()}`, initial(name, player)), element("span", "winner-name", name), element("strong", "", String(count)), element("small", "", count === 1 ? "WIN" : "WINS"));
       totals.append(item);
     }
     container.append(totals);
@@ -109,7 +113,7 @@
     game.players.forEach((player, index) => {
       const active = game.phase !== "over" && index === game.current;
       const item = element("div", `score-item${active ? " active" : ""}`);
-      const avatar = element("span", `avatar ${player.toLowerCase()}`, player);
+      const avatar = element("span", `avatar ${player.toLowerCase()}`, initial(names[player], player));
       const info = element("div", "score-info");
       const label = player === "C" ? `${names.C} (${CantStop.SKILLS[computerSkill - 1].name})` : names[player];
       info.append(element("strong", "", label));
@@ -583,6 +587,10 @@
     }
   }
 
+  function updateSetupAvatar(id) {
+    document.querySelector(`.player-select .avatar.${id.toLowerCase()}`).textContent = initial($(`name-${id}`).value, id);
+  }
+
   function loadNames() {
     try {
       const saved = localStorage.getItem(namesKey);
@@ -595,6 +603,7 @@
       for (const id of ["H", "J", "K"]) {
         names[id] = parsed[id];
         $(`name-${id}`).value = parsed[id];
+        updateSetupAvatar(id);
       }
     } catch (error) {
       $("storage-message").textContent = "Saved player names could not be loaded. You can still enter names for this game.";
@@ -649,6 +658,9 @@
     });
   }
 
+  for (const id of ["H", "J", "K"]) {
+    $(`name-${id}`).addEventListener("input", () => updateSetupAvatar(id));
+  }
   $("start-button").addEventListener("click", () => {
     const players = Array.from(document.querySelectorAll('input[name="player"]:checked'), (input) => input.value);
     if (players.length < 2) {
