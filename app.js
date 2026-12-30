@@ -207,7 +207,7 @@
         piece.classList.remove("entering");
       }
       piece.className = `piece ${info.runner ? "runner" : info.player.toLowerCase()}${info.win ? " win" : ""}`;
-      piece.textContent = info.player;
+      piece.textContent = initial(names[info.player], info.player);
       const count = stacks.get(`${info.column}:${info.position}`);
       piece.style.setProperty("--dx", `${(info.stackIndex - (count - 1) / 2) * 10}px`);
       piece.style.setProperty("--pos", info.position);
